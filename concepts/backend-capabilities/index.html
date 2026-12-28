@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1230,6 +1230,8 @@
       
         
       
+        
+      
     
     
     
@@ -1287,6 +1289,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -2183,6 +2213,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="How a missing capability fails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3115,10 +3162,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3488,34 +3531,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3524,34 +3539,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -3700,6 +3687,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="How a missing capability fails">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3845,12 +3849,15 @@ environment you are actually in.</p>
 </tbody>
 </table>
 <div class="admonition tip">
-<p class="admonition-title">Deck emission is never gated</p>
-<p><code>ops.tcl(...)</code> and <code>ops.py(...)</code> write a runnable deck for <strong>every</strong>
-primitive on <strong>every</strong> build, fork-only ones included. You can model
-and emit on a laptop with stock openseespy — or with no OpenSees at
-all — and run the deck on a machine that has the fork. Only the
-<em>in-process</em> run (<code>ops.run()</code> / <code>ops.analyze()</code>) is gated.</p>
+<p class="admonition-title">You can write a deck without the backend it needs</p>
+<p><code>ops.tcl(...)</code> and <code>ops.py(...)</code> write the deck for every primitive,
+fork-only ones included, whatever build you have installed. You can
+model and emit on a laptop with stock openseespy — or with no OpenSees
+at all — and run the deck on a machine that has the fork. The one
+exception is a deck you pin to stock with
+<code>OpenSeesTarget(mode="stock")</code>: a type that stock accepts and gets
+wrong is refused before the file is written. See
+<a href="#decks">Decks</a>.</p>
 </div>
 <h2 id="which-build-am-i-on">Which build am I on?<a class="headerlink" href="#which-build-am-i-on" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>apeGmsh<span class="w"> </span>doctor
@@ -3934,11 +3941,36 @@ steps on with the previous integrator — a converged wrong answer instead of
 an error. The gates convert that into a refusal.</p>
 <p>A few stock behaviours are refused for the same reason even though nothing
 in them is fork-only. See <a href="#stock-engine-defects">Stock engine defects</a>.</p>
+<h3 id="decks">Decks<a class="headerlink" href="#decks" title="Permanent link">&para;</a></h3>
+<p>A deck runs where apeGmsh cannot see it, so it carries its own check. When
+the model has a type that stock accepts and gets wrong — a fork-only
+integrator, or <code>TenNodeTetrahedron</code> — the deck starts by asking the running
+binary for <code>ladrunoBuild</code>. On stock it stops there with the message the
+in-process run raises, before it builds anything. A streamed Tcl deck
+(<code>stream=True</code>) checks for a fork-only integrator just before its line; the
+model is built by then, but nothing is solved with that integrator. A model
+without such a type gets no check.</p>
+<p>The two dialects do not end the same way. A stopped <code>ops.py</code> deck exits
+with code 1. A stopped <code>ops.tcl</code> deck still exits with code <strong>0</strong>, because
+<code>OpenSees.exe</code> returns 0 after any Tcl error. In a batch or cluster script,
+look for the message in the log and do not trust the exit code.
+<code>ops.tcl(..., run=True)</code> does this for you and raises.</p>
+<p>Stock differs by dialect for the integrators too. <code>openseespy</code> accepts an
+unknown integrator with only a warning and solves with another one.
+<code>OpenSees.exe</code> stops at the line by itself, so there the check only gives
+you the reason sooner.</p>
+<p>If you know the deck is for stock, say so with
+<code>apeSees(fem, opensees=OpenSeesTarget(mode="stock"))</code>. Then <code>ops.tcl(...)</code>
+and <code>ops.py(...)</code> raise a <code>BridgeError</code> for those types and leave no file.
+A deck rebuilt from <code>model.h5</code> with <code>OpenSeesModel.from_h5(...).build(...)</code>
+follows the same rules, because the archive keeps the pinned mode.</p>
+<p>Every other fork-only type is left to the engine: stock stops at its line
+with an error of its own.</p>
 <h2 id="the-fork-only-surface">The fork-only surface<a class="headerlink" href="#the-fork-only-surface" title="Permanent link">&para;</a></h2>
 <h3 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h3>
 <!-- capability-map:elements -->
-<p><code>BezierTet10</code>, <code>BezierTri6</code>, <code>LadrunoBrick</code>, <code>LadrunoBrick20</code>,
-<code>LadrunoCST</code>, <code>LadrunoDispBeamColumn</code>, <code>LadrunoDistributingCoupling</code>,
+<p><code>BezierTet10</code>, <code>BezierTri6</code>, <code>LadrunoAEMInterface2D</code>, <code>LadrunoBrick</code>,
+<code>LadrunoBrick20</code>, <code>LadrunoCST</code>, <code>LadrunoDispBeamColumn</code>, <code>LadrunoDistributingCoupling</code>,
 <code>LadrunoEmbeddedNode</code>, <code>LadrunoEmbeddedRebar</code>, <code>LadrunoForceBeamColumn</code>,
 <code>LadrunoIMKBeam</code>, <code>LadrunoKinematicCoupling</code>, <code>LadrunoLST</code>,
 <code>LadrunoMembrane</code>, <code>LadrunoQuad</code>, <code>LadrunoRigidBody</code>, <code>LadrunoUP</code></p>
@@ -3955,8 +3987,9 @@ supports and diaphragm nodes) gets in-plane stiffness. An older build
 condenses the diaphragm onto the outer loop only. The diaphragm passes the
 constant-strain patch test from fork build <code>b6d3e3d2</code> on; on <code>c83ee812e</code> its
 in-plane stiffness reads about a quarter low. So the live route and every
-emitted deck refuse these options on a build not measured to carry
-<code>b6d3e3d2</code>.</p>
+emitted deck refuse these options on a build that neither lists the
+<code>membraneDiaphragmOptions</code> capability in its <code>ladrunoSchema()</code> nor is
+measured to carry <code>b6d3e3d2</code>.</p>
 <h3 id="integrators">Integrators<a class="headerlink" href="#integrators" title="Permanent link">&para;</a></h3>
 <!-- capability-map:integrators -->
 <p><code>CentralDifferenceLadruno</code>, <code>CentralDifferenceSMS</code>, <code>ExplicitBathe</code>,
@@ -4015,10 +4048,14 @@ are unaffected and run on any build.</p>
 <p>These need fork build <code>c83ee812e</code> or later. <code>FORK_PIN</code>
 (<code>ladruno-v20261023</code>) carries it. An older build does not refuse what it
 cannot do: some features give a different answer, and one ends the
-process. No command marks these features, so apeGmsh checks the build by
-its <code>ladrunoBuild</code> sha, against the builds measured to carry <code>c83ee812e</code>.
-It refuses stock OpenSees and every other build, including an unmeasured
-newer one.</p>
+process. No command marks these features. For the two that apeGmsh refuses,
+it asks the build whether its <code>ladrunoSchema()</code> lists the capability:
+<code>asdShellPDelta</code> for <code>-pDelta</code>, and <code>feastModalProperties</code> for
+<code>modalProperties</code> after <code>eigen -feast</code>. The second name does not promise that
+FEAST is compiled in: a build without MKL lists it and refuses <code>eigen -feast</code>
+itself. A build that carries the features but predates the names is accepted
+by its <code>ladrunoBuild</code> sha, against the builds measured to carry <code>c83ee812e</code>.
+Stock OpenSees and every other build are refused.</p>
 <ul>
 <li><strong><code>ASDShellQ4</code> / <code>ASDShellT3</code> <code>p_delta=True</code></strong> (<code>-pDelta</code>) adds the
   initial-stress stiffness of the current membrane forces, for gravity, then
@@ -4127,6 +4164,59 @@ build.</p>
 feature: the fork splits them into <code>material &lt;k&gt; &lt;token&gt;</code> per Gauss point.
 The bare spelling records nothing, so <code>ops.recorder.Ladruno</code> / <code>MPCO</code>
 refuse it and name the prefixed form.</p>
+<h3 id="aem-blocks-joined-by-springs">AEM (blocks joined by springs)<a class="headerlink" href="#aem-blocks-joined-by-springs" title="Permanent link">&para;</a></h3>
+<p><code>ops.aem.blocks(regions, materials=, supports=, bars=)</code> turns 2D mesh regions
+into rigid blocks for the Applied Element Method
+(<a href="https://github.com/nmorabowen/apeGmsh/blob/main/architecture/decisions/0146-aem-model-side.md">ADR 0146</a>).
+Each block is a node with its mass, and each face between two blocks is a
+<code>LadrunoAEMInterface2D</code> element, so loads, recorders and the analysis are the
+usual ones, in Tcl, Python and in process.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">apeGmsh.mesh.aem</span><span class="w"> </span><span class="kn">import</span> <span class="n">AEMRegion</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">apeGmsh.opensees.aem</span><span class="w"> </span><span class="kn">import</span> <span class="n">Concrete</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">ops</span> <span class="o">=</span> <span class="n">apeSees</span><span class="p">(</span><span class="n">fem</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"N_m_s"</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">ops</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">ndm</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ndf</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">wall</span> <span class="o">=</span> <span class="n">ops</span><span class="o">.</span><span class="n">aem</span><span class="o">.</span><span class="n">blocks</span><span class="p">(</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="p">[</span><span class="n">AEMRegion</span><span class="p">(</span><span class="s2">"Wall"</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="s2">"concrete"</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">2400.0</span><span class="p">,</span> <span class="n">thickness</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)],</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">materials</span><span class="o">=</span><span class="p">{</span><span class="s2">"concrete"</span><span class="p">:</span> <span class="n">Concrete</span><span class="p">(</span><span class="n">E</span><span class="o">=</span><span class="mf">30e9</span><span class="p">,</span> <span class="n">G</span><span class="o">=</span><span class="mf">12.5e9</span><span class="p">,</span> <span class="n">ft</span><span class="o">=</span><span class="mf">2.5e6</span><span class="p">,</span> <span class="n">fc</span><span class="o">=</span><span class="mf">30e6</span><span class="p">,</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>                                    <span class="n">Gf</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">w_sep</span><span class="o">=</span><span class="mf">2e-3</span><span class="p">,</span> <span class="n">tau0</span><span class="o">=</span><span class="mf">3e6</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)},</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">supports</span><span class="o">=</span><span class="p">{</span><span class="s2">"Base"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)})</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="k">with</span> <span class="n">ops</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">Plain</span><span class="p">(</span><span class="n">series</span><span class="o">=</span><span class="n">ramp</span><span class="p">)</span> <span class="k">as</span> <span class="n">p</span><span class="p">:</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">force</span> <span class="ow">in</span> <span class="n">wall</span><span class="o">.</span><span class="n">face_loads</span><span class="p">(</span><span class="s2">"Top"</span><span class="p">,</span> <span class="p">(</span><span class="mf">1.0e5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)):</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>        <span class="n">p</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">node</span><span class="o">=</span><span class="n">tag</span><span class="p">,</span> <span class="n">forces</span><span class="o">=</span><span class="n">force</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li>A deck comes with <code>&lt;deck stem&gt;.aem.h5</code>, the block shapes, and every
+  <code>ladruno</code> recorder line names it. The bridge needs <code>units=</code> for that file.</li>
+<li>The corners of blocks are not nodes of the model, so a load or a fix on
+  them is refused. Use <code>face_loads</code>, <code>weights</code>, <code>on</code> and <code>supports=</code>.</li>
+<li>Concrete needs a solver that stores the full matrix, such as <code>UmfPack</code>. An
+  explicit integrator can use any.</li>
+<li><code>wall.time_step()</code> is a safe explicit step for the undamped blocks.</li>
+<li>Finite elements beside blocks are not joined to them yet, and a model with
+  blocks cannot be partitioned or replayed from <code>model.h5</code>.</li>
+<li>Give the material's <code>G</code>. The mesher doubles the shear springs wherever blocks
+  form a grid, because blocks in a grid turn when it is sheared, and leaves them in a
+  single row, such as a column one block wide. This needs a Ladruno build with
+  <code>-gridShear</code> (nmorabowen/OpenSees#1430); an older one refuses it by name.</li>
+<li>Keep <code>tau0</code> near <code>ft</code>. In uniform shear, blocks aligned with the load crack at
+  <code>tau0</code> and not at <code>ft</code>, and the bridge warns above 1.5 <code>ft</code>. Where a web in shear
+  governs, <code>Concrete(principal=True)</code> cracks a face when the principal tension of
+  the blocks beside it reaches <code>ft</code>. It is off by default: in shear panels with
+  <code>tau0 = 1.2 ft</code> it changed the peak by -6 to +11 %, and no physical test has been
+  compared yet. Apply the load in several steps, because the block stress is that
+  of the last step. This needs a build with <code>-principal</code>
+  (nmorabowen/OpenSees#1489), and the parallel builds refuse it.</li>
+<li><code>Concrete(GfII=...)</code> is the fracture energy in shear, <code>Gf</code> when left out.</li>
+<li>Blocks so large that cracking would snap back are refused (<code>AEM.SNAP_BACK</code>). With
+  the concrete above the limit is 0.67 m in a grid and 0.33 m in a single row.
+  Refine the mesh, raise <code>GfII</code> or lower <code>tau0</code>.</li>
+<li>Use four or more blocks across a member where shear matters. In shear, four are
+  3% too stiff, two are 12% and one is 20%. For one across, use quads, not
+  triangles. Courses of blocks offset by half a block are too stiff along the
+  course, by 25% for square blocks.</li>
+</ul>
+<p>Read block and interface results with <code>results.aem</code>.</p>
 <h3 id="mpm-the-mpm-engine">MPM (the <code>mpm</code> engine)<a class="headerlink" href="#mpm-the-mpm-engine" title="Permanent link">&para;</a></h3>
 <p>The fork's Material Point Method engine is driven by <code>ops.mpm.*</code>, one
 member per <code>mpm</code> sub-command
@@ -4239,15 +4329,17 @@ touched, and so do a partitioned or per-rank emit and a staged model
 (staged MPM is not in this version). A fork v1 run also needs every FE node fixed: fix the seeding mesh's nodes
 with <code>ops.fix</code>.</p>
 <h2 id="stock-engine-defects">Stock engine defects<a class="headerlink" href="#stock-engine-defects" title="Permanent link">&para;</a></h2>
-<p>Two stock OpenSees behaviours give a converged wrong answer with no warning,
-so the in-process run refuses them on a stock build. Both are fixed on the
-fork; deck emission is unaffected.</p>
+<p>Three stock OpenSees behaviours give a converged wrong answer with no
+warning. The in-process run refuses the first two on a stock build; the bridge
+writes around the third. All three are fixed on the fork.</p>
 <p><strong><code>TenNodeTetrahedron</code> is 6× too soft.</strong> Upstream's element applies the
 tetrahedral 1/6 volume factor twice, so its stiffness, mass, body force and
-reactions are all exactly 6× too small. That holds for every stock release
-through openseespy 3.8.0, and for upstream master as of 2026-09-25. The
-fork fixed it in PR #520. On stock, <code>ops.element.TenNodeTetrahedron</code> raises
-in the live run; mesh tet4 (<code>FourNodeTetrahedron</code>) or hexahedra instead. A
+reactions are all exactly 6× too small. That holds for releases 3.7.0
+through 3.8.0, openseespy 3.8.0 included. Upstream fixed it on its master
+branch on 2026-10-01, and the fork in PR #520. apeGmsh does not tell stock
+builds apart, so it refuses the element on all of them. On stock, <code>ops.element.TenNodeTetrahedron</code> raises
+in the live run, and a deck with it stops on a stock binary (see
+<a href="#decks">Decks</a>); mesh tet4 (<code>FourNodeTetrahedron</code>) or hexahedra instead. A
 fork build without the <code>ladrunoBuild</code> stamp (older than 2026-08-10) reads
 as stock, so it is refused the same way; rebuild the fork.</p>
 <p><strong><code>wipe()</code> keeps equation-tie rows.</strong> Upstream <code>Domain::clearAll()</code> clears
@@ -4260,6 +4352,13 @@ process is exact. After it, the live emitter refuses to start another model
 in that process on a stock build. Restart the process (or the kernel), or
 run tied decks with <code>ops.tcl(run=True)</code> / <code>ops.py(run=True)</code>, which start
 a fresh one. The fork clears the rows (fork PR #312).</p>
+<p><strong><code>ASDEmbeddedNodeElement</code> with three retained nodes is wrong off the
+horizontal.</strong> The element computes the slave node's weights without its
+height, so they are right on a horizontal triangle and wrong on every other
+one. OpenSees 3.8.0 has this, and so do fork builds before commit <code>83e9ffd14</code>
+(nmorabowen/OpenSees#1491, 2026-12-24). <code>tie</code>, <code>tied_contact</code> and <code>embedded</code>
+give each such line a fourth retained node on every build (see
+<a href="../constraints/">Constraints</a>). A line that you write by hand is not repaired.</p>
 <h2 id="install-extras">Install extras<a class="headerlink" href="#install-extras" title="Permanent link">&para;</a></h2>
 <p>Everything above assumes the right extras are installed. <code>apeGmsh</code> itself
 pulls only <code>gmsh</code>, <code>h5py</code>, <code>numpy</code> and <code>pandas</code>.</p>
@@ -4276,20 +4375,12 @@ pulls only <code>gmsh</code>, <code>h5py</code>, <code>numpy</code> and <code>pa
 <td>Stock <code>openseespy</code> — tier 1</td>
 </tr>
 <tr>
-<td><code>viewer</code></td>
-<td>Qt + web viewers (<code>PySide6</code>, <code>pyvista</code>, <code>vtk</code>, <code>trame</code>)</td>
-</tr>
-<tr>
 <td><code>plot</code></td>
 <td><code>matplotlib</code> / <code>scipy</code> plotting helpers</td>
 </tr>
 <tr>
 <td><code>dxf</code></td>
 <td>DXF import / export</td>
-</tr>
-<tr>
-<td><code>animation</code></td>
-<td>Video export from the results viewer</td>
 </tr>
 <tr>
 <td><code>mcp</code></td>
@@ -4301,28 +4392,29 @@ pulls only <code>gmsh</code>, <code>h5py</code>, <code>numpy</code> and <code>pa
 </tr>
 <tr>
 <td><code>all</code></td>
-<td><code>opensees</code> + <code>viewer</code> + <code>plot</code> + <code>dxf</code> + <code>mcp</code></td>
+<td><code>opensees</code> + <code>plot</code> + <code>dxf</code> + <code>mcp</code></td>
 </tr>
 </tbody>
 </table>
+<p>No extra installs a viewer. The viewer is apeGmshViewer, a separate
+desktop app (Windows-only for now) that reads the files a run writes; see
+<a href="../../how-to/view-in-apegmshviewer/">Open a model or a run in apeGmshViewer</a>.</p>
 <p><code>all</code> covers everything that installs cleanly everywhere, Studio
 included:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apeGmsh[all]"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apeGmsh[all]"</span>
 </span></code></pre></div>
 <p><code>scripts/make-venv.bat</code> builds a venv this way under <code>C:\venv\&lt;name&gt;</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">What <code>all</code> leaves out, and why</p>
-<p><code>animation</code> (ffmpeg is a large binary payload) and the two
-<code>partition-*</code> extras. <code>pymetis</code> has no PyPI Windows wheel — it comes
+<p>The two <code>partition-*</code> extras. <code>pymetis</code> has no PyPI Windows wheel — it comes
 from conda-forge — so folding it into <code>all</code> would break
 <code>pip install "apeGmsh[all]"</code> on Windows; <code>partition-networkx</code> is
 inert without <code>nxmetis</code>, which installs only from git. Ask for those
 by name when you need them.</p>
-<p>Going the other way, <code>all</code> is broad: the Qt and VTK render stack, and
-through <code>mcp</code> a small server stack (<code>uvicorn</code>, <code>starlette</code>,
-<code>pydantic</code>, <code>opentelemetry-api</code>). Narrow it when you do not need all
-of that:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apeGmsh[viewer,opensees]"</span>
+<p>Going the other way, <code>all</code> pulls in, through <code>mcp</code>, a small server
+stack (<code>uvicorn</code>, <code>starlette</code>, <code>pydantic</code>, <code>opentelemetry-api</code>).
+Narrow it when you do not need Studio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"apeGmsh[opensees,plot]"</span>
 </span></code></pre></div>
 <p>Before 2026-08 <code>all</code> also omitted <code>mcp</code>, installing the Studio package
 without the SDK to start it. On an older release, add <code>"mcp&gt;=1.2"</code>

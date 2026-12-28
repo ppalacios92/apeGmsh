@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1462,6 +1462,8 @@
       
         
       
+        
+      
     
     
     
@@ -1519,6 +1521,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -3185,10 +3215,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3558,34 +3584,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3594,34 +3592,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -4391,28 +4361,27 @@ $w(x) = \dfrac{w\,x}{24EI}\,(L^3 - 2Lx^2 + x^3)$:</p>
 <p>Every FEM node lands on the analytical curve — the 0.2 % we saw is in the
 <em>midspan magnitude</em>, not the shape.</p>
 <h2 id="see-it">See it<a class="headerlink" href="#see-it" title="Permanent link">&para;</a></h2>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">results</span><span class="o">.</span><span class="n">show_web</span><span class="p">()</span>
+<p>The static figure above is plain matplotlib over the recorded slab, which
+is the right tool for a report and runs anywhere. For the 3-D deformed
+shape, open the run in apeGmshViewer:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">results</span><span class="o">.</span><span class="n">viewer</span><span class="p">()</span>
 </span></code></pre></div>
-<p><code>results.show_web()</code> launches the <strong>notebook-safe</strong> web viewer — an interactive
-deformed-shape view right in your Jupyter cell. (The static figure above is plain
-matplotlib over the recorded slab — the right tool in scripts and CI; <code>show_web()</code>
-is the interactive one for notebooks.)</p>
-<div class="admonition warning">
-<p class="admonition-title">Don't pass <code>blocking=True</code> in a notebook</p>
-<p><code>results.viewer()</code> defaults to <code>blocking=None</code> (auto): scripts get
-the in-process Qt window; a Jupyter / VS Code kernel spawns a
-subprocess. An <strong>explicit</strong>
-<code>blocking=True</code> still runs a native VTK + Qt loop that <strong>crashes
-the kernel</strong>. In a notebook, reach for <code>results.show_web()</code>.</p>
-</div>
+<p>It opens in its own window and returns at once, so it is safe from a
+notebook. The usual condition holds: the viewer reads <code>.ladruno</code> results,
+and on a build that recorded classic files <code>fem.viewer()</code> still shows you
+the beam, its loads and its supports. See
+<a href="../../how-to/view-in-apegmshviewer/">Open a model or a run in apeGmshViewer</a>.</p>
 <h2 id="a-peek-ahead-mass-for-a-modal-analysis">A peek ahead — mass for a modal analysis<a class="headerlink" href="#a-peek-ahead-mass-for-a-modal-analysis" title="Permanent link">&para;</a></h2>
 <p>The same describe-once habit covers <em>mass</em>, which you'll need the moment you go
 from static to dynamic. <code>g.masses</code> mirrors <code>g.loads</code>:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Lumped mass from the beam's own weight, declared once by name:</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">g</span><span class="o">.</span><span class="n">masses</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="s2">"Span"</span><span class="p">,</span> <span class="n">mass_per_length</span><span class="o">=</span><span class="n">rho</span> <span class="o">*</span> <span class="n">A</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="n">rho</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># Lumped mass from the beam's own weight, declared once by name. Like the load,</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1"># it goes inside the session, before get_fem_data:</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">rho</span> <span class="o">=</span> <span class="mf">7850.0</span>    <span class="c1"># steel density [kg/m^3]</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="n">g</span><span class="o">.</span><span class="n">masses</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="s2">"Span"</span><span class="p">,</span> <span class="n">linear_density</span><span class="o">=</span><span class="n">rho</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Like loads, masses you declare on the session resolve into the snapshot
-(<code>fem.nodes.masses</code>) and flow to the solver. With mass in place you'd swap the
+(<code>fem.nodes.masses</code>), and they are opt-in on the bridge: <code>ops.mass_from_model()</code>
+takes them into the deck. With mass in place you'd swap the
 static chain for an eigen solve (<code>ops.eigen(...)</code>) and read mode shapes back
 through <code>results.modes</code>. That's a tutorial of its own — but the <em>declaration</em>
 is the same one-liner you just learned.</p>
@@ -4438,7 +4407,7 @@ at midspan.</p>
 <h2 id="where-next">Where next<a class="headerlink" href="#where-next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><a href="../save-reload-view/">Save, reload, view</a></strong> — persist this model to <code>model.h5</code>, reopen it in a
-  fresh session, and run the full notebook-safe results loop.</li>
+  fresh session, and run the full results loop.</li>
 <li><strong><a href="../plate-in-tension/">A plate in tension</a></strong> — the typed bridge on a 2-D <em>solid</em>: <code>nDMaterial</code>,
   a surface load via <code>g.loads.surface</code>, and a stress field read back by group.</li>
 <li><strong><a href="../../examples/modal-analysis/">Modal analysis</a></strong> — put the <code>g.masses</code> one-liner above to work: an eigen

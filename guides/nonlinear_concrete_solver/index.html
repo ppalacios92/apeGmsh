@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1226,6 +1226,8 @@
       
         
       
+        
+      
     
     
     
@@ -1283,6 +1285,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -2949,10 +2979,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3322,34 +3348,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3358,34 +3356,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -4057,7 +4027,9 @@ an <code>sp</code> history on the control node (not monotonic <code>Displacement
 </span></code></pre></div></p>
 <blockquote>
 <p>⚠️ <code>LadrunoRCConcrete</code>'s aggregate-interlock block is <strong>SI-only</strong> (<code>fc</code> in MPa, <code>w</code>/<code>a_g</code> in mm) — a
-US-units model silently mis-scales the crack-shear cap.</p>
+US-units model silently mis-scales the crack-shear cap. It also needs a crack spacing:
+<code>interlock=True</code> without <code>crack_spacing=</code> (or <code>lch=</code>) raises <code>ValueError</code>, because the fork
+would assume 1.0 length unit.</p>
 </blockquote>
 <hr />
 <h2 id="7-convergence-troubleshooting">7. Convergence troubleshooting<a class="headerlink" href="#7-convergence-troubleshooting" title="Permanent link">&para;</a></h2>

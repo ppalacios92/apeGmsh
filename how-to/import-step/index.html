@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1314,6 +1314,8 @@
       
         
       
+        
+      
     
     
     
@@ -1371,6 +1373,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -3037,10 +3067,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3410,34 +3436,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3446,34 +3444,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -3718,7 +3688,9 @@ target everything by the physical-group names above (<code>"Steel"</code>,
   <em>not</em> flagged — shell models import that way on purpose. On a <em>raw</em>
   import apeGmsh already emits a <code>WarnGeomImportHealth</code> advisory for you.</li>
 <li><strong><code>dedupe=True</code></strong> merges coincident entities that STEP assemblies
-  often repeat across bodies. Runs after healing when both are set.</li>
+  often repeat across bodies. Runs after healing when both are set. It is
+  <code>g.model.queries.remove_duplicates()</code> and acts on the whole model, not
+  only on the file; a number sets the tolerance.</li>
 <li><strong>STEP carries no physical groups.</strong> After <code>load_step</code> you always
   define your own. Need named regions to survive the CAD round-trip?
   Export to <code>.msh</code> from Gmsh, or use DXF layers (<code>load_dxf</code>).</li>

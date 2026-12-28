@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1230,6 +1230,8 @@
       
         
       
+        
+      
     
     
     
@@ -1287,6 +1289,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -3057,10 +3087,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3430,34 +3456,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3466,34 +3464,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -3793,7 +3763,10 @@ accessor hands them back as mode-scoped <code>Results</code>:</p>
 </span></code></pre></div>
 <p>A mode shape is just a one-step nodal field, so everything you know about
 reading displacements applies verbatim — the
-<a href="../../examples/modal-analysis/">modal-analysis example</a> runs this end to end.</p>
+<a href="../../examples/modal-analysis/">modal-analysis example</a> runs this end to end.
+When the solver also wrote the element results of the modes into the <code>.ladruno</code>,
+<code>mode.elements</code> reads them the same way; otherwise an element read of a mode is
+refused.</p>
 <h2 id="reading-fields-the-same-vocabulary-you-wrote-with">Reading fields — the same vocabulary you wrote with<a class="headerlink" href="#reading-fields-the-same-vocabulary-you-wrote-with" title="Permanent link">&para;</a></h2>
 <p>Reads go through a composite tree that mirrors the FEM broker: <code>results.nodes</code>
 for nodal fields, <code>results.elements</code> for per-element-node forces, and
@@ -3855,26 +3828,22 @@ component comes back empty, <code>results.inspect.diagnose("stress_xx")</code> p
 a per-level routing report showing where the component lives or why it's
 missing. Print first, query second.</p>
 <h2 id="seeing-it">Seeing it<a class="headerlink" href="#seeing-it" title="Permanent link">&para;</a></h2>
-<p>The same object drives the viewers. <code>results.viewer()</code> opens the
-interactive Qt/VTK viewer. The default is <code>blocking=None</code> (auto):
-in-process and blocking from a terminal script, a subprocess
-inside a Jupyter kernel. An
-<strong>explicit</strong> <code>blocking=True</code> is still fatal to a Jupyter kernel. In a
-notebook use the kernel-safe web viewer, or open the run in
-apeGmshViewer, which returns at once:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">results</span><span class="o">.</span><span class="n">show_web</span><span class="p">()</span>                <span class="c1"># kernel-safe web viewer, inline in the notebook</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">results</span><span class="o">.</span><span class="n">show_web</span><span class="p">(</span><span class="n">stage</span><span class="o">=</span><span class="s2">"gravity"</span><span class="p">)</span> <span class="c1"># activate a specific stage</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">results</span><span class="o">.</span><span class="n">viewer</span><span class="p">()</span>                  <span class="c1"># apeGmshViewer on the .ladruno; kernel keeps running</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">results</span><span class="o">.</span><span class="n">serve_web</span><span class="p">()</span>               <span class="c1"># standalone web app at a local URL</span>
+<p>The picture comes from apeGmshViewer, a separate read-only desktop app
+that opens the files the run wrote. <code>results.viewer()</code> hands it this run,
+and returns at once: the window is its own process, so a script or a
+notebook kernel carries on. Because the app reads files rather than this
+object, it sees what the run recorded and what the model declared, which
+is why a recorder you left out is a contour you cannot draw. The viewer
+reads <code>.ladruno</code> results with the <code>&lt;stem&gt;.h5</code> model beside them, and it is
+Windows-only for now. <code>results.render(...)</code> draws a PNG through the same
+app with no window shown.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">results</span><span class="o">.</span><span class="n">viewer</span><span class="p">()</span>                                   <span class="c1"># open the run in apeGmshViewer</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">results</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s2">"uy.png"</span><span class="p">,</span> <span class="n">view</span><span class="o">=</span><span class="s2">"deformed"</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"displacement_y"</span><span class="p">)</span>
 </span></code></pre></div>
-<p><code>show_web()</code> renders through a <code>pyvista.trame</code> backend with a step slider
-and per-layer controls; <code>serve_web()</code> serves the same view as a standalone
-page outside Jupyter. Both need the viewer extra
-(<code>pip install "apeGmsh[viewer]"</code>). And if you just want to try them with
-nothing solved yet, <code>Results.demo().show_web()</code> renders a built-in
-cantilever-pushover sample. The viewers get a fuller treatment in the
-<a href="../../tutorials/save-reload-view/">save-reload-view tutorial</a> and the
-<a href="../../api/viewers/">viewers API reference</a>.</p>
+<p><a href="../../how-to/view-in-apegmshviewer/">Open a model or a run in apeGmshViewer</a>
+lists what a model must declare for each picture, and
+<a href="../../how-to/render-a-still/">Render a deformed shape or contour</a> covers
+the stills.</p>
 <p>That closes the loop the mental model opened: names go in at geometry time,
 survive meshing, drive the solver, and come back out of <code>Results</code> — one
 vocabulary from the first <code>label=</code> to the last slab.</p>

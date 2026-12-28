@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1230,6 +1230,8 @@
       
         
       
+        
+      
     
     
     
@@ -1287,6 +1289,34 @@
     
   
     Read displacement & reactions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/view-in-apegmshviewer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open a model or a run in apeGmshViewer
   
 
     
@@ -3109,10 +3139,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -3482,34 +3508,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../api/results-session/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Results session
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../api/selection/" class="md-nav__link">
         
   
@@ -3518,34 +3516,6 @@
     
   
     Selection
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../api/viewers/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Viewers
   
 
     
@@ -3843,6 +3813,43 @@ your declarations against the real mesh: it finds the co-located pairs, runs
 the projections, computes the interpolation weights, and lands concrete records
 on the snapshot — node-level constraints on <code>fem.nodes.constraints</code>,
 surface-coupling records on <code>fem.elements.constraints</code>.</p>
+<p>A target gives <strong>the nodes of its own elements</strong>, with or without partitions.
+That includes the nodes of a line, wall or point embedded in it: a support on a
+slab face also holds the foot of a wall embedded in that face. If an entity of
+the target has no elements, because it was never meshed or its <code>.msh</code> file does
+not have them, nodes may be missing. A verb that needs nodes then warns with
+<code>TargetWithoutElementsWarning</code>, and raises on a partitioned mesh. A verb that
+needs faces or segments, such as <code>tie</code> for its master, always raises.</p>
+<p>The rule also holds for a mesh that you edited. After
+<code>g.mesh.editing.remove_duplicate_nodes()</code> two entities that touch both give the
+nodes they share. After <code>g.mesh.editing.crack()</code> a target beside the crack gives
+the nodes of its own side only.</p>
+<p>A part gives the nodes of its own points, curves, surfaces and solids, the same
+as a physical group of them. Other nodes that lie in its bounding box are not
+its own. After <code>fragment_all()</code> two parts that touch share the nodes of the
+joint, and both give them.</p>
+<p>A node is never tied to itself, nor to a face that uses it. If the two sides of
+a constraint share nodes, those are left out with a warning. If nothing is left
+to tie, the constraint raises: the mesh has joined the two sides already. In
+<code>rigid_link</code>, <code>kinematic_coupling</code>, <code>rigid_body</code> and <code>node_to_surface</code> the master
+node may be on the slave face, and is left out without a warning. <code>embedded</code>
+leaves out the nodes of its host, and warns only if no others are left.</p>
+<p>There is one exception: a <strong>curve on the slave side</strong> of <code>contact</code>,
+<code>contact_plane</code> or <code>interface</code>. It leaves out a node that its elements use but
+that Gmsh puts on another entity. With a curve built by hand you can so keep a
+node out of the contact. Gmsh shows some other curves the same way, and as a
+slave they miss a node that belongs to them. A warning names the node and the
+curve:</p>
+<ul>
+<li>after <code>remove_duplicate_nodes()</code>, a corner that was merged into the other
+  part;</li>
+<li>after <code>crack()</code>, the tip of the crack for a lip, and for an edge that starts
+  at the mouth, its end there;</li>
+<li>in a mesh that does not record the ends of its curves (a <code>.msh</code> file of
+  version 2.2, the STKO import), an end.</li>
+</ul>
+<p><code>partition()</code> can move such a node onto the curve, and then it comes back
+without a warning.</p>
 <p>Then the third stage happens without you: the typed <code>apeSees(fem)</code> bridge reads
 those records and <strong>emits the solver commands automatically</strong> — <code>equalDOF</code>,
 <code>rigidLink</code>, <code>rigidDiaphragm</code>, the <code>ASDEmbeddedNodeElement</code> penalty elements,
@@ -3961,6 +3968,62 @@ with the default; switch to <code>"equation"</code> when you need the interface 
 It runs in-process on openseespy ≥ 3.8.0 or the fork. On stock, that means
 one tied model per process, because stock <code>wipe()</code> keeps the rows
 (<a href="../backend-capabilities/">Backend capabilities</a>).</p>
+<p>A penalty tie on a face that is not horizontal needs a solid behind that
+face, unless it sets <code>rotational=True</code> and its slave nodes have 6 DOFs. On such
+a face <code>ASDEmbeddedNodeElement</code> uses wrong weights when it holds three face
+nodes, in OpenSees 3.8.0 and in older fork builds
+(<a href="../backend-capabilities/#stock-engine-defects">Backend capabilities</a>), so the
+bridge gives it a fourth: another corner of the solid. The fourth node is one
+your mesh already has, and
+nothing in the model is added or renumbered. A tie onto a shell or a membrane has no such corner; unless the face is
+horizontal the build stops and names the tie. The same holds for <code>tied_contact</code>
+and for <code>embedded</code> in a surface.</p>
+<p><code>rotational=True</code> on a slave with 6 DOFs is right without a solid, on any
+plane: the element then works in the axes of the triangle, and the line keeps
+its three nodes. It is the tie to use between two shells, because it ties the
+rotations too. <code>enforce="equation"</code> ties translations only. That is all a solid
+slave has, but the edge of a slab tied that way is a hinge. Between shells,
+<code>rotational=True</code> has a limit: with master elements smaller than the shell
+thickness the joint gets softer at each refinement (a slab tied to a wall,
+both 0.1 thick, deflected about 7 % more than in one mesh with elements of
+0.0625, 20 to 23 % with about 0.03 and 43 to 46 % with about 0.016).</p>
+<p>The fourth node also decides what a small gap between the two faces does.
+<code>"equation"</code> ties the slave to the foot of its projection. With four nodes the
+penalty tie follows the solid's linear field out to where the slave really is,
+so a rigid motion of the solid passes exactly at any gap. A projection passes
+the translation but misses the rotation times the gap. On a horizontal joint
+the default tie projects too, and the two agree. So does <code>rotational=True</code> on a
+slave with 6 DOFs, on any plane: its displacement is the one of its foot on the
+face.</p>
+<p>With four nodes the two part in proportion to the gap, and by how much
+depends on the mesh and the load. As an example, the tip of two unit blocks,
+tied across a vertical or an inclined joint and meshed with tetrahedra, moved
+this much more with the penalty tie than with the equation:</p>
+<table>
+<thead>
+<tr>
+<th>Gap, over the size of a master element face</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1 %</td>
+<td>0.03 to 0.2 %</td>
+</tr>
+<tr>
+<td>1 %</td>
+<td>0.3 to 2 %</td>
+</tr>
+<tr>
+<td>10 %</td>
+<td>3 to 21 %</td>
+</tr>
+</tbody>
+</table>
+<p>The low end is a master face with four elements a side and the high end one
+with a single element. These are measured examples, not a limit. If the
+difference matters in your model, close the gap or refine the master mesh.</p>
 <p>How the tie's <em>weights</em> are computed is a third, orthogonal choice —
 <code>method=</code>. The default <code>"collocation"</code> is the projection described above:
 each slave node pinned to the master field at one point. That is the right
@@ -4029,9 +4092,10 @@ as contact later in the run. Contact declarations resolve additively onto
 live gmsh session (declaring one on a <code>from_h5</code>/composed session raises), and
 like the fork coupling elements, the deck emits on any build but runs only on
 the fork.</p>
-<p>One historical note, since older material mentions it: <code>g.constraints.mortar()</code>
-still exists but is a deprecated alias that delegates to
-<code>contact(formulation="mortar", tie=True)</code> and warns. Call <code>contact()</code> directly.</p>
+<p>One historical note, since older material mentions it: the old
+<code>mortar()</code> verb on <code>g.constraints</code> has been removed. Call
+<code>contact(master, slave, formulation="mortar", tie=True, eps_n="auto",
+outward=...)</code>.</p>
 <p>One more lane has no master mesh at all. <code>g.constraints.contact_plane</code> puts the
 slave surface against a fixed infinite rigid plane given by a <code>normal</code> and a
 <code>point</code>, frictionless, with a <code>kn</code> you must supply — there is no <code>"auto"</code> here.
